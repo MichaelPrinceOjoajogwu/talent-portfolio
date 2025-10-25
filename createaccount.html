@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="./createaccount.css">
+  <style>
+    .centered { text-align: center; margin-bottom: 20px; }
+    .centered-sub { text-align: center; margin-bottom: 30px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 class="centered">Create Account</h1>
+    <p class="subtitle centered-sub">Choose your account type to get started</p>
+
+    <div class="tabs">
+      <button id="tab-individual" class="active">Individual</button>
+      <button id="tab-company">Company</button>
+      <button id="tab-institution">Institution</button>
+    </div>
+
+    <form id="signupForm" action="./index.html">
+      <!-- Individual -->
+      <div id="individualFields">
+        <input type="text" id="fullName" placeholder="Full Name" required>
+      </div>
+
+      <!-- Company -->
+      <div id="companyFields" class="hidden">
+        <input type="text" id="companyName" placeholder="Company Name">
+        <input type="text" id="regNumber" placeholder="Registration Number">
+        <input type="text" id="contactPersonC" placeholder="Contact Person Name">
+      </div>
+
+      <!-- Institution -->
+      <div id="institutionFields" class="hidden">
+        <input type="text" id="institutionName" placeholder="Institution Name">
+        <input type="text" id="accreditation" placeholder="Accreditation / ID Code">
+        <input type="text" id="contactPersonI" placeholder="Contact Person Name">
+      </div>
+
+      <!-- Common fields -->
+      <input type="email" id="email" placeholder="Email" required>
+      <div class="password-wrapper">
+        <input type="password" id="password" placeholder="Password" required>
+        <span class="eye-icon" id="toggle-password" tabindex="0" aria-label="Show password" role="button">
+          <svg id="eye-open-password" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="#888" stroke-width="2" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3" stroke="#888" stroke-width="2"/></svg>
+          <svg id="eye-closed-password" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="#888" stroke-width="2" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3" stroke="#888" stroke-width="2"/><line x1="4" y1="20" x2="20" y2="4" stroke="#f00" stroke-width="2"/></svg>
+        </span>
+      </div>
+      <div class="password-wrapper">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <span class="eye-icon" id="toggle-confirm" tabindex="0" aria-label="Show password" role="button">
+          <svg id="eye-open-confirm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="#888" stroke-width="2" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3" stroke="#888" stroke-width="2"/></svg>
+          <svg id="eye-closed-confirm" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="#888" stroke-width="2" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3" stroke="#888" stroke-width="2"/><line x1="4" y1="20" x2="20" y2="4" stroke="#f00" stroke-width="2"/></svg>
+        </span>
+      </div>
+      <input type="number" id="phone" placeholder="Phone (optional)">
+
+      <button type="submit" class="submit">Sign Up</button>
+    </form>
+
+    <div class="footer">
+      Already have an account? <a href="./index.html">Login</a>
+    </div>
+  </div>
+
+  <script src="./createaccount.js" charset="UTF-8"></script>
+</body>
+</html>

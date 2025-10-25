@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | TalentPortfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./dashboard.css">
+    <style>
+        .no-border { border-bottom: none; padding: 10px 0; }
+        .accent-bg { background: rgba(76, 201, 240, 0.1); color: var(--success); }
+        .progress-full { width: 100%; }
+        .edit-inline { background: transparent; border: none; color: var(--primary); margin-right: 8px; cursor: pointer; }
+        .edit-inline i { font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="logo">
+                <i class="fas fa-user-check"></i>
+                <h1>TalentPortfolio</h1>
+            </div>
+            
+            <div class="user-menu">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-initials">JD</div>
+                    <div class="user-details">
+                        <h3>
+                            <button class="edit-inline" id="edit-name" aria-label="Edit name"><i class="fas fa-edit"></i></button>
+                            <span id="user-fullname">John Doe</span>
+                        </h3>
+                        <p>
+                            <button class="edit-inline" id="edit-title" aria-label="Edit title"><i class="fas fa-edit"></i></button>
+                            <span id="user-title">UX Designer</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <div class="notification-badge">3</div>
+                </div>
+                
+                <div class="user-menu-toggle">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Dashboard Content -->
+        <div class="dashboard-main">
+            <!-- Left Column -->
+            <div class="dashboard-content">
+                <!-- Welcome Card -->
+                <div class="welcome-card">
+                    <div class="welcome-content">
+                        <h2>Welcome back, <span id="welcome-name">John</span>!</h2>
+                        <p>Your profile is looking great! Complete the verification process to increase your visibility and get matched with top companies.</p>
+                        <div class="welcome-actions">
+                            <a href="./talentportfolio.html"><button class="btn" id="view-profile-btn">View Public Profile</button></a>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-completeness">
+                        <div class="completeness-circle">
+                            <div class="circle-bg">
+                                <div class="circle-progress"></div>
+                            </div>
+                            <div class="circle-text">
+                                <div class="percent">85%</div>
+                                <div class="label">Complete</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-value">247</div>
+                        <div class="stat-label">Profile Views</div>
+                    </div>
+                    
+                    <div class="stat-card warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Pending Verifications</div>
+                    </div>
+                    
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Verified Skills</div>
+                    </div>
+                </div>
+                
+                <!-- Verification Status -->
+                <div class="verification-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Verification Status</h3>
+                        <div class="section-actions">
+                            <a href="./profiles.html"><button class="btn" id="request-verification-btn">Request Verification</button></a>
+                        </div>
+                    </div>
+                    
+                    <div class="verification-status">
+                        <div class="verification-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="verification-details">
+                            <h4>Stanford University - Computer Science</h4>
+                            <p>Pending since 2 days ago</p>
+                            <div class="verification-progress">
+                                <div class="verification-progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                        <div class="verification-status">
+                        <div class="verification-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="verification-details">
+                            <h4>UX Design Certification</h4>
+                            <p>Verified by Google</p>
+                            <div class="verification-progress">
+                                <div class="verification-progress-bar progress-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="verification-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Recent Activity</h3>
+                    </div>
+                    
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>TechCorp Inc. viewed your profile</h4>
+                                <p>Senior UX Designer position</p>
+                                <div class="activity-time">2 hours ago</div>
+                            </div>
+                        </li>
+                        
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Figma proficiency verified</h4>
+                                <p>By Senior Designer Mark Johnson</p>
+                                <div class="activity-time">1 day ago</div>
+                            </div>
+                        </li>
+                        
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Verification request sent</h4>
+                                <p>Stanford University - Computer Science</p>
+                                <div class="activity-time">2 days ago</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Right Sidebar -->
+            <div class="dashboard-sidebar">
+                <!-- Quick Actions -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">Quick Actions</h3>
+                    <div class="quick-actions">
+                       <a href="./talentportfolio.html"><button class="action-btn">
+                            <i class="fas fa-edit"></i>
+                            <span>Edit Profile</span>
+                        </button></a> 
+                        
+                        <button class="action-btn">
+                            <i class="fas fa-share-alt"></i>
+                            <span>Share Profile</span>
+                        </button>
+                        
+                        <button class="action-btn">
+                            <i class="fas fa-download"></i>
+                            <span>Download Resume</span>
+                        </button>
+                        
+                        <a href="./profiles.html"><button class="action-btn">
+                            <i class="fas fa-search"></i>
+                            <span>Find Jobs</span>
+                        </button></a>
+                    </div>
+                </div>
+                
+                <!-- Profile Views -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">Recent Profile Views</h3>
+                    <div class="profile-views">
+                        <div class="view-info">
+                            <h4>DesignHub Inc.</h4>
+                            <p>Product Designer role</p>
+                        </div>
+                        <div class="view-count">3</div>
+                    </div>
+                    
+                    <div class="profile-views">
+                        <div class="view-info">
+                            <h4>InnovateTech</h4>
+                            <p>Senior UX Researcher</p>
+                        </div>
+                        <div class="view-count">1</div>
+                    </div>
+                    
+                    <div class="profile-views">
+                        <div class="view-info">
+                            <h4>CreativeMinds</h4>
+                            <p>UI/UX Designer</p>
+                        </div>
+                        <div class="view-count">5</div>
+                    </div>
+                </div>
+                
+                <!-- Verification Tips -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">Verification Tips</h3>
+                    <ul class="activity-list">
+                        <li class="activity-item no-border">
+                            <div class="activity-icon accent-bg">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Complete your education verification</h4>
+                                <p>Increases profile credibility by 40%</p>
+                            </div>
+                        </li>
+                        
+                        <li class="activity-item no-border">
+                            <div class="activity-icon accent-bg">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Get skill endorsements</h4>
+                                <p>Ask colleagues to verify your top skills</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./dashboard.js" defer></script>
+</body>
+</html>

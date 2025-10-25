@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Dashboard | TalentPortfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-user-check"></i>
+                <h1>Talent</h1>
+            </div>
+            
+            <div class="institution-info">
+                <div class="institution-avatar" id="institution-avatar">SU</div>
+                <div class="institution-name-row"> 
+                    <div class="institution-name" id="institution-name">Stanford University</div>
+                    <button id="edit-institution" class="btn btn-outline" aria-label="Edit institution name" title="Edit institution name" type="button">
+                        <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="institution-role">Verification Administrator</div>
+            </div>
+            
+            <div class="nav-menu">
+                <a class="nav-item active" href="#verificationDashboard" aria-current="page">
+                    <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                    <span>Verification Dashboard</span>
+                </a>
+                <a class="nav-item" href="#verificationRequests">
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    <span>Approve/Reject</span>
+                </a>
+                <a class="nav-item" href="#endorsements">
+                    <i class="fas fa-handshake" aria-hidden="true"></i>
+                    <span>Endorsements</span>
+                </a>
+                <a class="nav-item" href="#updatedCandidateProfiles">
+                    <i class="fas fa-user-edit" aria-hidden="true"></i>
+                    <span>Update Profiles</span>
+                </a>
+                <a class="nav-item" href="#updatedCandidateProfiles">
+                    <i class="fas fa-badge-check" aria-hidden="true"></i>
+                    <span>Verified Candidates</span>
+                </a>
+            </div>
+            
+            <div class="stats-summary">
+                <div class="stat-item">
+                    <span class="stat-label">Pending Requests</span>
+                    <span class="stat-value">24</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Processed Today</span>
+                    <span class="stat-value">8</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Avg. Response Time</span>
+                    <span class="stat-value">1.2 days</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header" id="verificationDashboard">
+                <div class="header-title">
+                    <h1>Verification Dashboard</h1>
+                    <p>Manage verification requests and update candidate profiles</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-download"></i> Export Reports
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-sync"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Pending Verifications</div>
+                </div>
+                
+                <div class="stat-card warning">
+                    <div class="stat-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Under Review</div>
+                </div>
+                
+                <div class="stat-card success">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">Approved This Month</div>
+                </div>
+                
+                <div class="stat-card danger">
+                    <div class="stat-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Rejected This Month</div>
+                </div>
+            </div>
+            
+            <!-- Verification Queue -->
+            <div class="verification-queue" id="verificationRequests">
+                <div class="queue-header">
+                    <h2 class="queue-title">Pending Verification Requests</h2>
+                    <div class="queue-filters">
+                        <select class="filter-select" aria-label="Filter requests">
+                            <option>All Requests</option>
+                            <option>Education</option>
+                            <option>Skills</option>
+                            <option>Work Experience</option>
+                        </select>
+                        <select class="filter-select" aria-label="Sort requests">
+                            <option>Sort by Date</option>
+                            <option>Sort by Priority</option>
+                            <option>Sort by Name</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="requests-list">
+                    <!-- Request 1 -->
+                    <div class="request-item priority">
+                        <div class="candidate-avatar">JD</div>
+                        <div class="request-details">
+                            <div class="candidate-name">John Doe</div>
+                            <div class="request-type">Master of Science in Computer Science</div>
+                            <div class="request-meta">
+                                <div class="request-date">
+                                    <i class="far fa-clock"></i>
+                                    <span>Submitted 2 days ago</span>
+                                </div>
+                                <div class="request-priority">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>High Priority</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="request-actions">
+                            <button class="action-btn review">
+                                <i class="fas fa-eye"></i> Review
+                            </button>
+                            <button class="action-btn approve">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="action-btn reject">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Request 2 -->
+                    <div class="request-item">
+                        <div class="candidate-avatar">AS</div>
+                        <div class="request-details">
+                            <div class="candidate-name">Alex Smith</div>
+                            <div class="request-type">Bachelor of Engineering in Software Engineering</div>
+                            <div class="request-meta">
+                                <div class="request-date">
+                                    <i class="far fa-clock"></i>
+                                    <span>Submitted 1 day ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="request-actions">
+                            <button class="action-btn review">
+                                <i class="fas fa-eye"></i> Review
+                            </button>
+                            <button class="action-btn approve">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="action-btn reject">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Endorsement Section -->
+            <div class="endorsement-section">
+                <div class="section-header">
+                    <h2 class="section-title" id="endorsements">Skill Endorsements</h2>
+                    <div class="queue-filters">
+                        <select class="filter-select" aria-label="Filter endorsements">
+                            <option>All Endorsements</option>
+                            <option>Pending Approval</option>
+                            <option>Approved</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="endorsement-grid">
+                    <!-- Endorsement 1 -->
+                    <div class="endorsement-card">
+                        <div class="endorsement-header">
+                            <div class="endorsement-avatar">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="endorsement-info">
+                                <h4>Dr. Sarah Johnson</h4>
+                                <p>Professor of Computer Science</p>
+                            </div>
+                        </div>
+                        <div class="endorsement-details">
+                            <div class="endorsement-skill">Machine Learning</div>
+                            <div class="endorsement-comment">
+                                "John demonstrated exceptional understanding of ML concepts during his graduate studies and research projects."
+                            </div>
+                        </div>
+                        <div class="endorsement-status">
+                            <div class="status-badge status-approved">Verified</div>
+                            <div class="endorsement-date">Apr 15, 2023</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Endorsement 2 -->
+                    <div class="endorsement-card">
+                        <div class="endorsement-header">
+                            <div class="endorsement-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="endorsement-info">
+                                <h4>Mark Richardson</h4>
+                                <p>Senior UX Designer, TechCorp</p>
+                            </div>
+                        </div>
+                        <div class="endorsement-details">
+                            <div class="endorsement-skill">UX Research</div>
+                            <div class="endorsement-comment">
+                                "Alex has outstanding user research skills and consistently delivers valuable insights."
+                            </div>
+                        </div>
+                        <div class="endorsement-status">
+                            <div class="status-badge status-pending">Pending Review</div>
+                            <div class="endorsement-date">May 2, 2023</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Candidate Profile Update Section -->
+            <div class="profile-update-section" id="updatedCandidateProfiles">
+                <div class="update-header">
+                    <h2 class="update-title">Updated Candidate Profiles</h2>
+                    <div class="queue-filters">
+                        <select class="filter-select" aria-label="Filter profiles">
+                            <option>Recently Updated</option>
+                            <option>Recently Verified</option>
+                            <option>All Profiles</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="profile-update-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">JD</div>
+                        <div class="profile-info">
+                            <h3>John Doe</h3>
+                            <p>Senior UX Designer & Research Specialist</p>
+                            <div class="verification-badges">
+                                <div class="badge">
+                                    <i class="fas fa-check"></i> Education Verified
+                                </div>
+                                <div class="badge">
+                                    <i class="fas fa-check"></i> Skills Certified
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="update-details">
+                        <div class="detail-group">
+                            <div class="detail-label">Education</div>
+                            <div class="detail-value">M.S. Computer Science - Stanford University</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Verification Status</div>
+                            <div class="detail-value">Fully Verified</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Last Updated</div>
+                            <div class="detail-value">May 15, 2023</div>
+                        </div>
+                        <div class="detail-group">
+                            <div class="detail-label">Profile Score</div>
+                            <div class="detail-value">94% Complete</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Verified Section -->
+                    <div class="verified-section">
+                        <div class="verified-header">
+                            <i class="fas fa-check-circle verified-icon"></i>
+                            <div class="verified-title">Verified Credentials</div>
+                        </div>
+                        <div class="verified-badges-grid">
+                            <div class="verified-badge-item">
+                                <div class="badge-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="badge-info">
+                                    <h5>Stanford University</h5>
+                                    <p>M.S. Computer Science</p>
+                                </div>
+                            </div>
+                            <div class="verified-badge-item">
+                                <div class="badge-icon">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <div class="badge-info">
+                                    <h5>Google Certification</h5>
+                                    <p>UX Design Professional</p>
+                                </div>
+                            </div>
+                            <div class="verified-badge-item">
+                                <div class="badge-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="badge-info">
+                                    <h5>Machine Learning</h5>
+                                    <p>Skill Endorsement</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Action button functionality
+        document.querySelectorAll('.action-btn.approve').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const candidateName = this.closest('.request-item').querySelector('.candidate-name').textContent;
+                if (confirm(`Approve verification for ${candidateName}?`)) {
+                    this.closest('.request-item').style.opacity = '0.5';
+                    setTimeout(() => {
+                        this.closest('.request-item').remove();
+                        updateStats();
+                    }, 500);
+                }
+            });
+        });
+        
+        document.querySelectorAll('.action-btn.reject').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const candidateName = this.closest('.request-item').querySelector('.candidate-name').textContent;
+                if (confirm(`Reject verification for ${candidateName}?`)) {
+                    this.closest('.request-item').style.opacity = '0.5';
+                    setTimeout(() => {
+                        this.closest('.request-item').remove();
+                        updateStats();
+                    }, 500);
+                }
+            });
+        });
+        
+        document.querySelectorAll('.action-btn.review').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const candidateName = this.closest('.request-item').querySelector('.candidate-name').textContent;
+                alert(`Opening detailed review for ${candidateName}`);
+            });
+        });
+        
+        // Request item click
+        document.querySelectorAll('.request-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const candidateName = this.querySelector('.candidate-name').textContent;
+                alert(`Opening verification details for ${candidateName}`);
+            });
+        });
+        
+        // Update stats (simulated)
+        function updateStats() {
+            const pendingElement = document.querySelector('.stat-card .stat-value');
+            const currentPending = parseInt(pendingElement.textContent);
+            if (currentPending > 0) {
+                pendingElement.textContent = currentPending - 1;
+            }
+            
+            // Update sidebar stats
+            const sidebarPending = document.querySelector('.stats-summary .stat-item:first-child .stat-value');
+            const currentSidebarPending = parseInt(sidebarPending.textContent);
+            if (currentSidebarPending > 0) {
+                sidebarPending.textContent = currentSidebarPending - 1;
+            }
+        }
+        
+        // Refresh data button
+        document.querySelector('.btn-primary').addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-sync"></i> Refresh Data';
+                alert('Data refreshed successfully!');
+            }, 1500);
+        });
+
+        // Sidebar nav-item activation (click + keyboard)
+        (function() {
+            const navItems = document.querySelectorAll('.nav-menu .nav-item');
+            function activate(item) {
+                navItems.forEach(i => {
+                    i.classList.remove('active');
+                    i.removeAttribute('aria-current');
+                });
+                item.classList.add('active');
+                item.setAttribute('aria-current', 'page');
+            }
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    activate(this);
+                });
+
+                item.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        activate(this);
+                        // If the inner link exists, navigate to its href
+                        const link = this.querySelector('a');
+                        if (link && link.getAttribute('href')) {
+                            const href = link.getAttribute('href');
+                            if (href.startsWith('#')) {
+                                document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+                            } else {
+                                window.location = href;
+                            }
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
+    <script>
+        // Institution name edit + avatar initials
+        (function(){
+            const STORAGE_KEY = 'tv_institution_name';
+            const nameEl = document.getElementById('institution-name');
+            const avatarEl = document.getElementById('institution-avatar');
+            const editBtn = document.getElementById('edit-institution');
+
+            function computeInitials(name){
+                if(!name || !name.trim()) return '';
+                // Take first letter of each word, up to 4 letters, capitalize
+                const parts = name.trim().split(/\s+/).filter(Boolean);
+                if(parts.length === 1){
+                    // If single word, take first 2 letters
+                    return parts[0].slice(0,2).toUpperCase();
+                }
+                const initials = parts.map(p => p[0]).join('').slice(0,4).toUpperCase();
+                return initials;
+            }
+
+            function applyName(name){
+                nameEl.textContent = name;
+                avatarEl.textContent = computeInitials(name);
+            }
+
+            // Load saved name
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if(saved){
+                applyName(saved);
+            }
+
+            function promptAndSave(){
+                const current = nameEl.textContent || '';
+                const input = prompt('Enter institution name', current);
+                if(input === null) return; // cancelled
+                const trimmed = input.trim();
+                if(!trimmed) return alert('Name cannot be empty');
+                localStorage.setItem(STORAGE_KEY, trimmed);
+                applyName(trimmed);
+            }
+
+            editBtn.addEventListener('click', function(e){
+                e.stopPropagation();
+                promptAndSave();
+            });
+
+            // keyboard support
+            editBtn.addEventListener('keydown', function(e){
+                if(e.key === 'Enter' || e.key === ' '){
+                    e.preventDefault();
+                    promptAndSave();
+                }
+            });
+
+            // listen for storage changes (other tabs)
+            window.addEventListener('storage', function(e){
+                if(e.key === STORAGE_KEY){
+                    applyName(e.newValue || '');
+                }
+            });
+        })();
+    </script>
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo" aria-label="Site footer">
+        <div class="footer-inner">
+            <nav class="footer-nav" aria-label="Main navigation">
+                <a href="./talentportfolio.html">Individual Dashboard</a>
+                <a href="./references.html">References</a>
+                <a href="./public.html">Public</a>
+                <a href="./profiles.html">Profiles</a>
+            </nav>
+            <div class="footer-copy">&copy; <span id="footer-year"></span> TalentPortfolio · All rights reserved</div>
+        </div>
+    </footer>
+
+    <script>
+        // Set footer year
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

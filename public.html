@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard | TalentPortfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./public.css">
+    <script>
+        // Wait for the DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all navigation items
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            // Add click event listener to each nav item
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-user-check"></i>
+                <h1>TalentPortfolio</h1>
+            </div>
+            
+            <div class="nav-menu">
+                <div class="nav-item active" role="link" aria-current="page">
+                    <i class="fas fa-home"></i>
+                    <span>Company Dashboard</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-search"></i>
+                    <span><a href="#searchCandidates" class="no-underline">Candidate Search</a></span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Job Postings</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-heart"></i>
+                    <span><a href="#saveCandidates" class="no-underline">Save Candidates</a></span>
+                </div>
+                <div class="nav-item">
+                    <i class="fa-solid fa-user"></i>
+                    <span><a href="./talentportfolio.html" class="no-underline">Individual Dashboard</a></span>
+                </div>
+                <div class="nav-item">
+                    <i class="fa-solid fa-book"></i>
+                    <span><a href="./references.html" class="no-underline">References</a></span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-globe"></i>
+                    <span><a href="./public.html" class="no-underline">Public</a></span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-user-circle"></i>
+                    <span><a href="./profiles.html" class="no-underline">Profiles</a></span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-envelope"></i>
+                    <span><a href="#saveCandidates" class="no-underline">Messages</a></span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span><a href="#analytics" class="no-underline">Analytics</a></span>
+                </div>
+
+            </div>
+            
+            <div class="company-info">
+                <div class="company-avatar">TC</div>
+                <div class="company-name">TechCorp Inc.</div>
+                <div class="company-plan">Enterprise Plan</div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-title">
+                    <h1>Find Top Talent</h1>
+                    <p>Search through verified professionals to find your perfect candidate</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-sliders-h"></i> Advanced Filters
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i> New Job Post
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-header" id="searchCandidates">
+                    <h2 class="search-title">Search Candidates</h2>
+                    <div class="search-tabs">
+                        <div class="search-tab active">Quick Search</div>
+                        <div class="search-tab">Advanced Search</div>
+                        <div class="search-tab">Saved Searches</div>
+                    </div>
+                </div>
+                
+                <div class="search-form">
+                    <div class="search-group">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search by skills (UX Design, React, Python)">
+                    </div>
+                    
+                    <div class="search-group">
+                        <i class="fas fa-graduation-cap search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Qualifications (BS Computer Science)">
+                    </div>
+                    
+                    <div class="search-group">
+                        <i class="fas fa-map-marker-alt search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Location (San Francisco, Remote)">
+                    </div>
+                    
+                    <div class="search-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filter Section -->
+            <div class="filter-section" id="analytics">
+                <div class="filter-header">
+                    <h3 class="filter-title">Filter Results</h3>
+                    <div class="filter-toggle">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Show Filters</span>
+                    </div>
+                </div>
+                
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">Experience Level</label>
+                        <select class="filter-select" aria-label="Experience level filter">
+                            <option>Any Experience</option>
+                            <option>Entry Level (0-2 years)</option>
+                            <option>Mid Level (3-5 years)</option>
+                            <option>Senior Level (5+ years)</option>
+                            <option>Executive Level</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Education</label>
+                        <select class="filter-select" aria-label="Education filter">
+                            <option>Any Education</option>
+                            <option>High School</option>
+                            <option>Associate Degree</option>
+                            <option>Bachelor's Degree</option>
+                            <option>Master's Degree</option>
+                            <option>PhD</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Salary Expectations</label>
+                        <select class="filter-select" aria-label="Salary expectations filter">
+                            <option>Any Salary</option>
+                            <option>$50K - $80K</option>
+                            <option>$80K - $120K</option>
+                            <option>$120K - $160K</option>
+                            <option>$160K+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Availability</label>
+                        <select class="filter-select" aria-label="Availability filter">
+                            <option>Any Availability</option>
+                            <option>Immediately</option>
+                            <option>Within 2 weeks</option>
+                            <option>Within 1 month</option>
+                            <option>More than 1 month</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Verified Profiles Filter -->
+                <div class="verified-badge-filter">
+                    <div class="verified-header">
+                        <i class="fas fa-check-circle verified-icon"></i>
+                        <div class="verified-title">Verified Profiles Only</div>
+                    </div>
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="verified-only" checked>
+                        <label class="filter-checkbox-label" for="verified-only">Show only verified candidates</label>
+                    </div>
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="education-verified">
+                        <label class="filter-checkbox-label" for="education-verified">Education verified</label>
+                    </div>
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="skills-verified">
+                        <label class="filter-checkbox-label" for="skills-verified">Skills certified</label>
+                    </div>
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="work-verified">
+                        <label class="filter-checkbox-label" for="work-verified">Work experience verified</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div class="results-section" id="saveCandidates">
+                <div class="results-header">
+                    <div>
+                        <h3 class="results-title">Matching Candidates</h3>
+                        <div class="results-count">Showing 8 of 127 results</div>
+                    </div>
+                    <div class="results-sort">
+                        <span class="sort-label">Sort by:</span>
+                        <select class="sort-select" aria-label="Sort candidates">
+                            <option>Relevance</option>
+                            <option>Most Verified</option>
+                            <option>Most Recent</option>
+                            <option>Experience Level</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="candidates-grid">
+                    <!-- Candidate 1 -->
+                    <div class="candidate-card featured">
+                        <div class="featured-badge">Featured Match</div>
+                        <div class="candidate-header">
+                            <div class="candidate-avatar">JD</div>
+                            <div class="candidate-info">
+                                <div class="candidate-name">John Doe</div>
+                                <div class="candidate-title">Senior UX Designer</div>
+                                <div class="candidate-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>San Francisco, CA</span>
+                                </div>
+                                <div class="candidate-verification">
+                                    <div class="verification-badge">
+                                        <i class="fas fa-check"></i> Education Verified
+                                    </div>
+                                    <div class="verification-badge">
+                                        <i class="fas fa-check"></i> Skills Certified
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="candidate-skills">
+                            <div class="skill-tag verified">UX Design</div>
+                            <div class="skill-tag verified">Figma</div>
+                            <div class="skill-tag verified">User Research</div>
+                            <div class="skill-tag">Prototyping</div>
+                            <div class="skill-tag">Wireframing</div>
+                        </div>
+                        
+                        <div class="candidate-footer">
+                            <div class="last-active">Active today</div>
+                            <div class="candidate-actions">
+                                <button class="action-btn outline">
+                                    <i class="fas fa-heart"></i> Save
+                                </button>
+                                <button class="action-btn primary">
+                                    <i class="fas fa-envelope"></i> Contact
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Candidate 2 -->
+                    <div class="candidate-card">
+                        <div class="candidate-header">
+                            <div class="candidate-avatar">AS</div>
+                            <div class="candidate-info">
+                                <div class="candidate-name">Alex Smith</div>
+                                <div class="candidate-title">Product Designer</div>
+                                <div class="candidate-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>New York, NY • Remote</span>
+                                </div>
+                                <div class="candidate-verification">
+                                    <div class="verification-badge">
+                                        <i class="fas fa-check"></i> Education Verified
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="candidate-skills">
+                            <div class="skill-tag">UI Design</div>
+                            <div class="skill-tag verified">Figma</div>
+                            <div class="skill-tag">Product Strategy</div>
+                            <div class="skill-tag">Design Systems</div>
+                        </div>
+                        
+                        <div class="candidate-footer">
+                            <div class="last-active">Active 2 days ago</div>
+                            <div class="candidate-actions">
+                                <button class="action-btn outline">
+                                    <i class="fas fa-heart"></i> Save
+                                </button>
+                                <button class="action-btn primary">
+                                    <i class="fas fa-envelope"></i> Contact
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Candidate 3 -->
+                    <div class="candidate-card">
+                        <div class="candidate-header">
+                            <div class="candidate-avatar">MJ</div>
+                            <div class="candidate-info">
+                                <div class="candidate-name">Maria Johnson</div>
+                                <div class="candidate-title">UX Researcher</div>
+                                <div class="candidate-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Austin, TX</span>
+                                </div>
+                                <div class="candidate-verification">
+                                    <div class="verification-badge">
+                                        <i class="fas fa-check"></i> Skills Certified
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="candidate-skills">
+                            <div class="skill-tag verified">User Research</div>
+                            <div class="skill-tag">Usability Testing</div>
+                            <div class="skill-tag">Data Analysis</div>
+                            <div class="skill-tag">Qualitative Research</div>
+                        </div>
+                        
+                        <div class="candidate-footer">
+                            <div class="last-active">Active 1 week ago</div>
+                            <div class="candidate-actions">
+                                <button class="action-btn outline">
+                                    <i class="fas fa-heart"></i> Save
+                                </button>
+                                <button class="action-btn primary">
+                                    <i class="fas fa-envelope"></i> Contact
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./public.js" charset="UTF-8">
+    </script>
+</body>
+</html>

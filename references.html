@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>References & Verification | TalentPortfoliotitle>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #e63946;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --border: #e0e0e0;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+    /* Utility classes added to reduce inline styles flagged by linter */
+    .muted-desc { color: var(--gray); margin-bottom: 20px; }
+    .gap-row { display: flex; gap: 10px; }
+    .half-input { width: 50%; }
+    .file-note { font-size: 12px; color: var(--gray); }
+    .full-width { width: 100%; }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            font-size: 28px;
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 5px;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Content Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 25px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--dark);
+        }
+
+        .btn-outline:hover {
+            background: #f8f9fa;
+        }
+
+        /* Verification Request Sections */
+        .verification-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .institution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .institution-card {
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .institution-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .institution-card.selected {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .institution-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .institution-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .institution-location {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .institution-status {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .institution-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .action-btn {
+            padding: 4px 8px;
+            font-size: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .edit-btn {
+            background: var(--warning);
+            color: white;
+        }
+
+        .delete-btn {
+            background: var(--danger);
+            color: white;
+        }
+
+        .edit-btn:hover, .delete-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .status-verified {
+            background: rgba(76, 201, 240, 0.1);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background: rgba(248, 150, 30, 0.1);
+            color: var(--warning);
+        }
+
+        .status-not-requested {
+            background: rgba(108, 117, 125, 0.1);
+            color: var(--gray);
+        }
+
+        /* Guild/Association Section */
+        .guild-section {
+            margin-top: 30px;
+        }
+
+        .guild-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .guild-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .guild-item:hover {
+            border-color: var(--primary);
+        }
+
+        .guild-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .guild-details {
+            flex: 1;
+        }
+
+        .guild-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .guild-type {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .guild-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Verified Badge Section */
+        .badges-section {
+            margin-top: 30px;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .badge-card {
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .badge-card.verified {
+            border-color: var(--success);
+            background: rgba(76, 201, 240, 0.05);
+        }
+
+        .badge-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 28px;
+            color: var(--gray);
+        }
+
+        .badge-card.verified .badge-icon {
+            background: rgba(76, 201, 240, 0.2);
+            color: var(--success);
+        }
+
+        .badge-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .badge-source {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .badge-date {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* Profile Preview */
+        .profile-preview {
+            position: sticky;
+            top: 20px;
+        }
+
+        .profile-card {
+            text-align: center;
+            padding: 30px 25px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .profile-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .edit-name-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 4px;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .edit-name-btn:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .name-edit-input {
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px;
+            width: 80%;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .profile-title {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .title-edit-input {
+            font-size: 16px;
+            color: var(--gray);
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px;
+            width: 80%;
+            margin: 0 auto 20px;
+            display: none;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            padding: 20px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .verification-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .mini-badge {
+            padding: 6px 12px;
+            background: rgba(76, 201, 240, 0.1);
+            color: var(--success);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .mini-badge i {
+            margin-right: 5px;
+            font-size: 10px;
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Request Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-upload i {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .file-upload:hover i {
+            transform: translateY(-5px);
+        }
+
+        .file-upload.drag-active {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .file-upload.has-file {
+            border-style: solid;
+            background: white;
+        }
+
+        .file-upload.has-file i {
+            transform: scale(1.1);
+        }
+
+        .file-upload.upload-success {
+            border-color: var(--success);
+            background: rgba(76, 201, 240, 0.1);
+        }
+
+        .file-upload.upload-success i {
+            color: var(--success);
+        }
+
+        .upload-error {
+            color: var(--danger);
+            font-size: 14px;
+            margin-top: 8px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        .file-upload:hover {
+            border-color: var(--primary);
+        }
+
+        .file-upload i {
+            font-size: 24px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-preview {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .institution-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .badges-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-tabs {
+                margin-top: 15px;
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-user-check"></i>
+                <h1>TalentPortfolio</h1>
+            </div>
+            
+            <div class="nav-tabs">
+                <div class="nav-tab"><a href="./talentportfolio.html">Individual Dashboard</a></div>
+                <div class="nav-tab active"><a href="./references.html">References</a></div>
+                <div class="nav-tab"><a href="./public.html">Public</a></div>
+                <div class="nav-tab"><a href="./profiles.html">Profiles</a></div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Column - Verification Requests -->
+            <div class="content-main">
+                <!-- Verification Request Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Verification Requests</h2>
+                        <button class="btn btn-primary" id="new-request-btn">
+                            <i class="fas fa-plus"></i> New Request
+                        </button>
+                    </div>
+                    
+                    <!-- University/Institution Section -->
+                    <div class="verification-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-university"></i> University/Institution
+                        </h3>
+                        <p class="muted-desc">Request verification for your educational background from accredited institutions.</p>
+                        
+                        <div class="institution-grid">
+                            <div class="institution-card" data-id="1">
+                                <div class="institution-logo">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="institution-name">Stanford University</div>
+                                <div class="institution-location">Stanford, CA</div>
+                                <div class="institution-status">
+                                    <span class="status-badge status-verified">Verified</span>
+                                    <span>Computer Science, 2018-2020</span>
+                                </div>
+                                <div class="institution-actions">
+                                    <button class="action-btn edit-btn" onclick="editInstitution(this.parentElement.parentElement)">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="action-btn delete-btn" onclick="deleteInstitution(this.parentElement.parentElement)">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="institution-card" data-id="2">
+                                <div class="institution-logo">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="institution-name">University of Michigan</div>
+                                <div class="institution-location">Ann Arbor, MI</div>
+                                <div class="institution-status">
+                                    <span class="status-badge status-pending">Pending</span>
+                                    <span>Software Engineering, 2014-2018</span>
+                                </div>
+                                <div class="institution-actions">
+                                    <button class="action-btn edit-btn" onclick="editInstitution(this.parentElement.parentElement)">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="action-btn delete-btn" onclick="deleteInstitution(this.parentElement.parentElement)">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="institution-card" data-id="3">
+                                <div class="institution-logo">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="institution-name">MIT</div>
+                                <div class="institution-location">Cambridge, MA</div>
+                                <div class="institution-status">
+                                    <span class="status-badge status-not-requested">Not Requested</span>
+                                    <span>Add your degree</span>
+                                </div>
+                                <div class="institution-actions">
+                                    <button class="action-btn edit-btn" onclick="editInstitution(this.parentElement.parentElement)">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="action-btn delete-btn" onclick="deleteInstitution(this.parentElement.parentElement)">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Guild/Association/Clients Section -->
+                    <div class="guild-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-users"></i> Guild/Association/Clients
+                        </h3>
+                        <p class="muted-desc">Request skill endorsements and verifications from professional organizations and clients.</p>
+                        
+                        <div class="guild-list">
+                            <div class="guild-item">
+                                <div class="guild-avatar">
+                                    <i class="fab fa-google"></i>
+                                </div>
+                                <div class="guild-details">
+                                    <div class="guild-name">Google</div>
+                                    <div class="guild-type">Professional Certification</div>
+                                </div>
+                                <div class="guild-actions">
+                                    <span class="status-badge status-verified">Verified</span>
+                                </div>
+                            </div>
+                            
+                            <div class="guild-item">
+                                <div class="guild-avatar">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <div class="guild-details">
+                                    <div class="guild-name">UX Designers Guild</div>
+                                    <div class="guild-type">Professional Association</div>
+                                </div>
+                                <div class="guild-actions">
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+                            </div>
+                            
+                            <div class="guild-item">
+                                <div class="guild-avatar">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="guild-details">
+                                    <div class="guild-name">TechCorp Inc.</div>
+                                    <div class="guild-type">Previous Client</div>
+                                </div>
+                                <div class="guild-actions">
+                                    <button class="btn btn-outline">Request</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Verified Badges Section -->
+                <div class="card badges-section">
+                    <div class="card-header">
+                        <h2 class="card-title">Verified Badges</h2>
+                    </div>
+                    
+                    <div class="badges-grid">
+                        <div class="badge-card verified">
+                            <div class="badge-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="badge-name">UX Design Certified</div>
+                            <div class="badge-source">Google</div>
+                            <div class="badge-date">Verified: Jan 2023</div>
+                        </div>
+                        
+                        <div class="badge-card verified">
+                            <div class="badge-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="badge-name">Computer Science</div>
+                            <div class="badge-source">Stanford University</div>
+                            <div class="badge-date">Verified: Mar 2023</div>
+                        </div>
+                        
+                        <div class="badge-card">
+                            <div class="badge-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="badge-name">Figma Expert</div>
+                            <div class="badge-source">UX Designers Guild</div>
+                            <div class="badge-date">Pending Verification</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column - Profile Preview -->
+            <div class="profile-preview">
+                <div class="card profile-card">
+                    <div class="profile-avatar" id="profile-initials">JD</div>
+                    <div class="profile-name">
+                        <span id="display-name">John Doe</span>
+                        <button class="edit-name-btn" onclick="toggleNameEdit()" aria-label="Edit name">
+                            <i class="fas fa-edit" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <input type="text" class="name-edit-input" id="name-edit-input" placeholder="Enter your name">
+                    <div class="profile-title">
+                        <span id="display-title">Senior UX Designer</span>
+                        <button class="edit-name-btn" onclick="toggleTitleEdit()" aria-label="Edit title">
+                            <i class="fas fa-edit" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <input type="text" class="title-edit-input" id="title-edit-input" placeholder="Enter your profession">
+                    
+                    <div class="verification-badges">
+                        <div class="mini-badge">
+                            <i class="fas fa-check-circle"></i> Education Verified
+                        </div>
+                        <div class="mini-badge">
+                            <i class="fas fa-check-circle"></i> Skills Certified
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Badges</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">89%</div>
+                            <div class="stat-label">Profile Score</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">247</div>
+                            <div class="stat-label">Views</div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <a class="btn btn-primary no-underline" href="./talentportfolio.html" aria-label="View public profile">
+                            <i class="fas fa-eye"></i> View Public Profile
+                        </a>
+                        <button class="btn btn-outline" aria-label="Share profile">
+                            <i class="fas fa-share-alt"></i> Share Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Verification Request Modal -->
+    <div class="modal" id="request-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">New Verification Request</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Verification Type</label>
+                <select class="form-control" id="verification-type">
+                    <option>University/Institution</option>
+                    <option>Professional Association</option>
+                    <option>Client Endorsement</option>
+                    <option>Skill Certification</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Institution Name</label>
+                <input type="text" class="form-control" id="org-name" placeholder="Enter institution name" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Location</label>
+                <input type="text" class="form-control" id="institution-location" placeholder="City, State/Country" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Course/Degree</label>
+                <input type="text" class="form-control" id="course-name" placeholder="Enter your course or degree" required>
+            </div>
+
+                <div class="form-group">
+                <label class="form-label">Study Period</label>
+                <div class="gap-row">
+                    <input type="number" class="form-control half-input" id="start-year" placeholder="Start Year" required>
+                    <input type="number" class="form-control half-input" id="end-year" placeholder="End Year" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Document Upload</label>
+                <div class="file-upload">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop your document here or click to browse</p>
+                    <p class="file-note">PDF, JPG, or PNG (Max 10MB)</p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Additional Notes (Optional)</label>
+                <textarea class="form-control" id="additional-notes" rows="3" placeholder="Add any additional information..."></textarea>
+            </div>
+            
+            <button class="btn btn-primary full-width" id="submit-verification">Submit Verification Request</button>
+        </div>
+    </div>
+
+    <script src="upload.js"></script>
+    <script>
+        // Modal functionality
+        const modal = document.getElementById('request-modal');
+        const newRequestBtn = document.getElementById('new-request-btn');
+        const closeModal = document.querySelector('.close-modal');
+        
+        newRequestBtn.addEventListener('click', function() {
+            modal.style.display = 'flex';
+        });
+        
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Name editing functionality
+        function getInitials(name) {
+            // Split the name by spaces and get the first letter of each part
+            const initials = name.split(' ')
+                .map(part => part.charAt(0).toUpperCase())
+                .slice(0, 2) // Take only first two initials
+                .join('');
+            return initials;
+        }
+
+        function toggleNameEdit() {
+            const displayName = document.getElementById('display-name');
+            const nameInput = document.getElementById('name-edit-input');
+            
+            if (nameInput.style.display === 'none' || !nameInput.style.display) {
+                // Show input field with current name
+                nameInput.value = displayName.textContent;
+                nameInput.style.display = 'block';
+                nameInput.focus();
+            } else {
+                // Hide input field
+                nameInput.style.display = 'none';
+            }
+        }
+
+        // Title editing functionality
+        function toggleTitleEdit() {
+            const displayTitle = document.getElementById('display-title');
+            const titleInput = document.getElementById('title-edit-input');
+            
+            if (titleInput.style.display === 'none' || !titleInput.style.display) {
+                // Show input field with current title
+                titleInput.value = displayTitle.textContent;
+                titleInput.style.display = 'block';
+                titleInput.focus();
+            } else {
+                // Hide input field
+                titleInput.style.display = 'none';
+            }
+        }
+
+        // Handle title input
+        const titleInput = document.getElementById('title-edit-input');
+        titleInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const newTitle = this.value.trim();
+                if (newTitle) {
+                    // Update displayed title
+                    document.getElementById('display-title').textContent = newTitle;
+                    // Hide input
+                    this.style.display = 'none';
+                }
+            }
+        });
+
+        titleInput.addEventListener('blur', function() {
+            const newTitle = this.value.trim();
+            if (newTitle) {
+                // Update displayed title
+                document.getElementById('display-title').textContent = newTitle;
+            }
+            // Hide input
+            this.style.display = 'none';
+        });
+
+        // Handle name input
+        const nameInput = document.getElementById('name-edit-input');
+        nameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const newName = this.value.trim();
+                if (newName) {
+                    // Update displayed name
+                    document.getElementById('display-name').textContent = newName;
+                    // Update initials
+                    document.getElementById('profile-initials').textContent = getInitials(newName);
+                    // Hide input
+                    this.style.display = 'none';
+                }
+            }
+        });
+
+        nameInput.addEventListener('blur', function() {
+            const newName = this.value.trim();
+            if (newName) {
+                // Update displayed name
+                document.getElementById('display-name').textContent = newName;
+                // Update initials
+                document.getElementById('profile-initials').textContent = getInitials(newName);
+            }
+            // Hide input
+            this.style.display = 'none';
+        });
+        
+        // Institution card selection
+        document.querySelectorAll('.institution-card').forEach(card => {
+            card.addEventListener('click', function() {
+                if (!this.querySelector('.status-badge').classList.contains('status-verified')) {
+                    this.classList.toggle('selected');
+                }
+            });
+        });
+        
+        // Guild request buttons
+        document.querySelectorAll('.guild-actions .btn-outline').forEach(btn => {
+            btn.addEventListener('click', function() {
+                modal.style.display = 'flex';
+            });
+        });
+       let editingCard = null;
+
+       function deleteInstitution(card) {
+           if (confirm('Are you sure you want to delete this institution?')) {
+               card.remove();
+           }
+       }
+
+       function editInstitution(card) {
+           editingCard = card;
+           
+           // Fill form with card data
+           document.getElementById('verification-type').value = 'University/Institution';
+           document.getElementById('org-name').value = card.querySelector('.institution-name').textContent;
+           document.getElementById('institution-location').value = card.querySelector('.institution-location').textContent;
+           
+           const statusText = card.querySelector('.institution-status span:last-child').textContent;
+           const [course, years] = statusText.split(',').map(s => s.trim());
+           const [startYear, endYear] = years ? years.split('-') : ['', ''];
+           
+           document.getElementById('course-name').value = course || '';
+           document.getElementById('start-year').value = startYear || '';
+           document.getElementById('end-year').value = endYear || '';
+           
+           // Show modal
+           modal.style.display = 'flex';
+           submitVerification.textContent = 'Update Institution';
+       }
+
+       var submitVerification = document.querySelector("#submit-verification")
+       submitVerification.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const verificationType = document.getElementById('verification-type').value;
+            const orgName = document.getElementById('org-name').value;
+            const location = document.getElementById('institution-location').value;
+            const courseName = document.getElementById('course-name').value;
+            const startYear = document.getElementById('start-year').value;
+            const endYear = document.getElementById('end-year').value;
+            
+            if (verificationType === 'University/Institution' && orgName && location && courseName && startYear && endYear) {
+                const cardContent = `
+                    <div class="institution-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="institution-name">${orgName}</div>
+                    <div class="institution-location">${location}</div>
+                    <div class="institution-status">
+                        <span class="status-badge status-pending">Pending</span>
+                        <span>${courseName}, ${startYear}-${endYear}</span>
+                    </div>
+                    <div class="institution-actions">
+                        <button class="action-btn edit-btn" onclick="editInstitution(this.parentElement.parentElement)">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="action-btn delete-btn" onclick="deleteInstitution(this.parentElement.parentElement)">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+
+                if (editingCard) {
+                    // Update existing card
+                    editingCard.innerHTML = cardContent;
+                    editingCard = null;
+                } else {
+                    // Create new card
+                    const newCard = document.createElement('div');
+                    newCard.className = 'institution-card';
+                    newCard.innerHTML = cardContent;
+                    document.querySelector('.institution-grid').appendChild(newCard);
+                }
+                
+                // Update button and close modal
+                submitVerification.textContent = editingCard ? 'Updated' : 'Submitted';
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    submitVerification.textContent = 'Submit Verification Request';
+                    // Reset form
+                    document.getElementById('org-name').value = '';
+                    document.getElementById('institution-location').value = '';
+                    document.getElementById('course-name').value = '';
+                    document.getElementById('start-year').value = '';
+                    document.getElementById('end-year').value = '';
+                    document.getElementById('additional-notes').value = '';
+                }, 1500);
+            }
+       });
+        
+    </script>
+</body>
+</html>
